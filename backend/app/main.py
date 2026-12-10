@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .config import settings
-from .llm import SYSTEM_PROMPT, AnthropicLLM, GeminiLLM, build_messages, validate_citations
+from .llm import SYSTEM_PROMPT, AnthropicLLM, GeminiError, GeminiLLM, build_messages, validate_citations
 from .parsing import ParseError, extract_text
 from .store import Sessions
 
@@ -69,7 +69,11 @@ def doc_json(d):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": settings.model, "llm_configured": bool(settings.api_key)}
+    from .embeddings import get_embedder
+
+    emb = get_embedder(settings.embedding_backend, settings.embedding_model).name
+    return {"status": "ok", "model": settings.model, "llm_configured": bool(settings.api_key or settings.gemini_api_key),
+            "embedder": emb, "vector_db": "chromadb"}
 
 
 @app.get("/api/metrics")
@@ -140,6 +144,8 @@ def chat(req: ChatRequest, x_session_id: str = Header("")):
             raise HTTPException(502, "The Anthropic account is out of credits. Add credits under Plans & Billing, then retry.")
         if getattr(e, "status_code", None) in (401, 403):
             raise HTTPException(502, "The Anthropic API key was rejected. Check ANTHROPIC_API_KEY.")
+        if isinstance(e, GeminiError):
+            raise HTTPException(502, f"Gemini rejected the request ({e.status_code}): {e.detail[:200]}")
         raise HTTPException(502, "The language model request failed. Try again in a moment.")
     answer, cited, warnings = validate_citations(raw, hits)
 

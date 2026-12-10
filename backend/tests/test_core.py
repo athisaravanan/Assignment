@@ -104,3 +104,14 @@ def test_upload_validation():
     assert c.post("/api/documents", data={"kind": "job"}, files={"file": ("x.exe", b"x" * 100)}, headers=h).status_code == 422
     assert c.post("/api/documents", data={"kind": "nope"}, files={"file": ("x.txt", b"x" * 100)}, headers=h).status_code == 400
     assert c.post("/api/chat", json={"question": "x" * 5000}, headers=h).status_code == 400
+
+
+def test_vector_db_roundtrip_and_delete():
+    s = SessionStore(200)
+    d = s.add("resume", "cv.txt", RESUME)
+    assert s._col.count() == len(d.chunks) > 0
+    assert s.search("Kubernetes migration")[0].doc.ref == "R1"
+    s.add("resume", "cv2.txt", RESUME)  # replacing the resume must not leave stale vectors
+    assert s._col.count() == len(s.docs[0].chunks)
+    s.remove(s.docs[0].id)
+    assert s._col.count() == 0 and s.search("python") == []

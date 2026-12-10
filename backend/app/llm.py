@@ -38,6 +38,12 @@ class AnthropicLLM:
         return text, {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
 
 
+class GeminiError(Exception):
+    def __init__(self, status_code: int, detail: str):
+        super().__init__(f"Gemini {status_code}: {detail}")
+        self.status_code, self.detail = status_code, detail
+
+
 class GeminiLLM:
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
@@ -58,7 +64,12 @@ class GeminiLLM:
         r = httpx.post(
             self.URL.format(model=self.model), json=body, headers={"x-goog-api-key": self.api_key}, timeout=60
         )
-        r.raise_for_status()
+        if r.is_error:
+            try:
+                detail = r.json()["error"]["message"]
+            except Exception:
+                detail = r.text[:200]
+            raise GeminiError(r.status_code, detail)
         data = r.json()
         parts = data["candidates"][0].get("content", {}).get("parts", [])
         text = "".join(p.get("text", "") for p in parts)
