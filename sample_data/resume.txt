@@ -1,0 +1,16 @@
+BANGARU ATHISARAVANAN
+Python full stack developer, Chennai
+
+SUMMARY
+Backend engineer with 5 years of experience building Python services on AWS. Comfortable owning features end to end and working directly with customers.
+
+SKILLS
+Python, FastAPI, PostgreSQL, Docker, AWS Lambda, Terraform, Redis, CI/CD with GitHub Actions.
+
+EXPERIENCE
+Senior Software Engineer, Finlytics (2022 to present). Built event pipelines processing 2M events a day. Led the migration of 12 services to Kubernetes. Mentored three junior engineers.
+
+Software Engineer, Shopwise (2020 to 2022). Built REST APIs for checkout and inventory. Cut p95 latency by 40% through caching and query tuning.
+
+EDUCATION
+B.E. Computer Science, Anna University, 2020.

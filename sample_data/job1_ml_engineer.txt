@@ -1,0 +1,10 @@
+SENIOR AI ENGINEER, ENTERPRISE LLM PRODUCTS
+
+ABOUT THE ROLE
+You will build retrieval-augmented generation systems for enterprise customers and work directly with their teams to deploy them.
+
+REQUIREMENTS
+4+ years of Python. Hands-on experience with RAG, vector databases and LLM evaluation. Experience deploying services on AWS or GCP. Strong customer communication.
+
+NICE TO HAVE
+PyTorch, fine-tuning experience, observability tooling such as OpenTelemetry.

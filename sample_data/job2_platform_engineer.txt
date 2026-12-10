@@ -1,0 +1,10 @@
+PLATFORM ENGINEER
+
+ABOUT THE ROLE
+Own the reliability of our Kubernetes-based platform serving 50 internal teams.
+
+REQUIREMENTS
+3+ years running Kubernetes in production. Terraform and AWS. On-call experience. Strong observability practice (Prometheus, Grafana).
+
+NICE TO HAVE
+Service mesh, cost optimisation, mentoring experience.
